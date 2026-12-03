@@ -10,8 +10,7 @@
 <meta name="theme-color" content="#1B2113">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preload" href="fonts/manrope-rdzen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/las-tel-432.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/las-1366.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/las-1366.webp" fetchpriority="high">
 <style>
 @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B2,U+00B7,U+00BB,U+00D3,U+00D7,U+00F3,U+2013-2014,U+2018-2019,U+201C-201E,U+2022,U+2026,U+20AC}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
@@ -205,16 +204,15 @@ p{margin:0}
   :root{--hh:64px}
   body{font-size:16px}
   .logo img{width:200px}
-  .hero{height:auto;min-height:calc(100svh - var(--hh));display:flex;flex-direction:column;justify-content:flex-end}
-  .hero-foto{width:100%}
+  .hero{height:auto;min-height:calc(100svh - var(--hh));display:flex;flex-direction:column}
+  .hero-foto{position:relative;width:100%;aspect-ratio:1366/768;flex:none}
   .hero-foto img{object-position:50% 50%}
-  .hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,21,12,.05) 0%,rgba(17,21,12,.15) 28%,rgba(17,21,12,.78) 54%,rgba(17,21,12,.94) 100%)}
-  .hero-panel{height:auto;align-items:flex-end}
+  .hero-panel{height:auto;flex:1;align-items:center;background:var(--dark);border-top:3px solid var(--g)}
   .hero-panel::before,.slaje{display:none}
-  .hero .wrap{padding:0 20px 26px}
+  .hero .wrap{padding:22px 20px 24px}
   .hero-txt{max-width:none}
-  .hero h1{font-size:clamp(29px,8.2vw,36px)}
-  .hero .lead{margin-top:14px;font-size:16px;color:#E6EADD}
+  .hero h1{font-size:clamp(27px,7.6vw,34px)}
+  .hero .lead{margin-top:12px;font-size:16px;line-height:1.5;color:#E6EADD}
   .hero .cta{margin-top:24px;gap:10px}
   .hero .cta .btn{flex:1 1 100%;min-height:52px}
   .hero .gdzie{margin-top:16px;font-size:14px}
@@ -228,9 +226,10 @@ p{margin:0}
   .pasek .btn-d{background:var(--dark);color:#fff}
 }
 @media (max-width:760px) and (max-height:700px){
-  .hero h1{font-size:28px}
-  .hero .lead{font-size:15px;line-height:1.5}
-  .hero .cta{margin-top:20px}
+  .hero h1{font-size:25px}
+  .hero .wrap{padding:16px 20px 16px}
+  .hero .lead{font-size:14.5px;line-height:1.45;margin-top:8px}
+  .hero .cta{margin-top:24px;gap:8px}
   .hero .cta .btn{min-height:48px}
   .hero .gdzie{display:none}
 }
@@ -256,7 +255,6 @@ p{margin:0}
 <section class="hero" aria-label="Pierwszy ekran">
   <div class="hero-foto">
     <picture>
-      <source media="(max-width: 760px)" srcset="img/las-tel-432.webp" width="432" height="768">
       <img src="img/las-1366.webp" width="1366" height="768" alt="Zalesione zbocza we mgle" fetchpriority="high">
     </picture>
   </div>
